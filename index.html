@@ -529,7 +529,7 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
       map.on('mousemove', 'zip-fill', e => {
         const f = e.features[0];
         popup.setLngLat(e.lngLat)
-          .setHTML(`<h1>ZIP ${f.properties.zcta5}</h1><br><b>Zip Code Risk Level:</b> ${f.properties.risk_level_zcta}<br><b>County Risk Level:</b> ${f.properties.risk_level_county}<br><b>Statewide Measles Cases in 2025</b>: ${f.properties.cases} `)
+          .setHTML(`<h1>ZIP ${f.properties.zcta5}</h1><br><b>Zip Code Risk Level:</b> ${f.properties.risk_level_zcta}<br><b>County Risk Level:</b> ${f.properties.risk_level_county}<br><b>Statewide Measles Cases in 2026</b>: ${f.properties.cases} `)
           .addTo(map);
       });
       map.on('mouseleave', 'zip-fill', () => popup.remove()); //map.getCanvas().style.cursor = ''})
