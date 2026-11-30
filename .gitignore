@@ -1,3 +1,5 @@
 zipcodes.geojson
-zipcodes.geojson
 .Rproj.user
+.RData
+.Rhistory
+.DS_Store
