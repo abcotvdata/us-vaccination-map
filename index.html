@@ -460,9 +460,9 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
       raiseBasemapLabelsAboveCounty();
 
       // Re-run if style reloads for any reason
-      map.on('styledata', () => {
-        if (map.getLayer('county-fill')) raiseBasemapLabelsAboveCounty();
-      });
+      // map.on('styledata', () => {
+      //  if (map.getLayer('county-fill')) raiseBasemapLabelsAboveCounty();
+      // });
 
 
       //const zipResponse = await fetch('zipcodes.geojson');
@@ -511,6 +511,7 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
         paint: { 'line-color': '#444', 'line-width': 0.3 }
       });
       
+      raiseBasemapLabelsAboveCounty();
 
       // Hover tooltip
       map.on('mousemove', 'county-fill', e => {
