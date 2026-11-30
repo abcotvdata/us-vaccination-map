@@ -278,7 +278,7 @@
     <div id="search-suggestions"></div>
   </div>
 
-  <div id="data-source">Source: Nature Health, CDC. <br>Statewide measles case numbers as of November 20, 2026.<br><i>Data provided through a collaboration of researchers from Boston Children’s Hospital, Harvard Medical School, and Icahn School of Medicine at Mount Sinai.<br>
+  <div id="data-source">Source: Nature Health, John's Hopkins University. <br>Statewide and county measles case numbers as of November 20, 2026.<br><i>Data provided through a collaboration of researchers from Boston Children’s Hospital, Harvard Medical School, and Icahn School of Medicine at Mount Sinai.<br>
   Dashboard resources provided by Boston Children’s Hospital and the <a href="https://healthmap.org/measles/" target="_blank" rel="noopener noreferrer">Health Map team.</a><br>Map design and data integration by Maggie Green, ABC Owned TV Stations Data Team</i><br>
 Note: Vaccination percentages are estimated and may vary from figures reported by other sources.
 </div>
@@ -472,7 +472,7 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
 
       if (!isMobile) {
         // Desktop: load full ZIP dataset
-        const zipResponse = await fetch('zipcodes_simplified.geojson');
+        const zipResponse = await fetch('zipcodes.geojson');
         zipData = await zipResponse.json();
 
         map.addSource('zipcodes', { type: 'geojson', data: zipData });
@@ -517,7 +517,7 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
         map.getCanvas().style.cursor = 'pointer';
         const f = e.features[0];
         popup.setLngLat(e.lngLat)
-          .setHTML(`<h1>${f.properties.county_state}</h1><br><b>Under 5 Vaccination Estimate:</b> ${f.properties.mean_vaccination_rate_county}%<br><b>Risk Level:</b> ${f.properties.risk_level_county}<br><b>Statewide Measles Cases in 2026:</b> ${f.properties.cases}`)
+          .setHTML(`<h1>${f.properties.county_state}</h1><br><b>Under 5 Vaccination Estimate:</b> ${f.properties.mean_vaccination_rate_county}%<br><b>Risk Level:</b> ${f.properties.risk_level_county}<br><b>Statewide Measles Cases in 2026:</b> ${f.properties.state_cases_2026}<br><b>County Measles Cases in 2026:</b> ${f.properties.county_cases_2026}`)
           .addTo(map);
       });
       map.on('mouseleave', 'county-fill', () => popup.remove()); //map.getCanvas().style.cursor = ''; });
@@ -529,7 +529,7 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
       map.on('mousemove', 'zip-fill', e => {
         const f = e.features[0];
         popup.setLngLat(e.lngLat)
-          .setHTML(`<h1>ZIP ${f.properties.zcta5}</h1><br><b>Zip Code Risk Level:</b> ${f.properties.risk_level_zcta}<br><b>County Risk Level:</b> ${f.properties.risk_level_county}<br><b>Statewide Measles Cases in 2026</b>: ${f.properties.cases} `)
+          .setHTML(`<h1>ZIP ${f.properties.zcta5}</h1><br><b>Zip Code Risk Level:</b> ${f.properties.risk_level_zcta}<br><b>County Risk Level:</b> ${f.properties.risk_level_county}<br><b>Statewide Measles Cases in 2026</b>: ${f.properties.state_cases_2026}<br><b>County Measles Cases in 2026:</b> ${f.properties.county_cases_2026} `)
           .addTo(map);
       });
       map.on('mouseleave', 'zip-fill', () => popup.remove()); //map.getCanvas().style.cursor = ''})
@@ -560,7 +560,7 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
 
           if (isMobile && (!dataToSearch || !dataToSearch.features || dataToSearch.features.length === 0)) {
             if (!zipSearchDataPromise) {
-              zipSearchDataPromise = fetch('zipcodes_simplified.geojson', { cache: 'force-cache' })
+              zipSearchDataPromise = fetch('zipcodes.geojson', { cache: 'force-cache' })
               .then(r => r.ok ? r.json() : null)
               .catch(() => null);
             }
@@ -611,7 +611,7 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
           if (currentZipData && currentZipData.features?.length) {
             map.getSource('zipcodes').setData(currentZipData);
           } else {
-            const zipResponse = await fetch('zipcodes_simplified.geojson');
+            const zipResponse = await fetch('zipcodes.geojson');
             const fullZipData = await zipResponse.json();
             zipData = fullZipData;
             currentZipData = fullZipData;
@@ -632,7 +632,7 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
               let countyName = null;
 
               try {
-                const resIndex = await fetch('zipcodes_simplified.geojson', { cache: 'force-cache' });
+                const resIndex = await fetch('zipcodes.geojson', { cache: 'force-cache' });
                 if (resIndex.ok) {
                   const allZips = await resIndex.json();
                   const zipMeta = allZips.features.find(f => String(f.properties.zcta5) === zipId);
