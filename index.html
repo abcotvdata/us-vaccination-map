@@ -536,6 +536,12 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
       map.on('mouseleave', 'zip-fill', () => popup.remove()); //map.getCanvas().style.cursor = ''})
       // ✅ CHANGE: Offline search helper (replaces MaplibreGeocoder)
       async function offlineSearch(queryString) {
+        console.log('[ZIP DEBUG] offlineSearch called:', queryString);
+        console.log('[ZIP DEBUG] Search mode:',
+          document.querySelector('input[name="searchMode"]:checked')?.value
+        );
+        console.log('[ZIP DEBUG] isMobile:', isMobile);
+        console.log('[ZIP DEBUG] zipData features:', zipData?.features?.length);
         const results = [];
         const mode = document.querySelector('input[name="searchMode"]:checked').value;
         const q = (queryString || '').trim().toLowerCase();
@@ -558,6 +564,8 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
           });
         } else {
           let dataToSearch = zipData;
+
+          console.log('[ZIP DEBUG] About to check whether ZIP data needs loading');
 
           if (isMobile && (!dataToSearch || !dataToSearch.features || dataToSearch.features.length === 0)) {
             if (!zipSearchDataPromise) {
