@@ -61,6 +61,13 @@ jobs:
           cp -r zip_by_county _site/
           UPDATED=$(TZ=America/Chicago date '+%B %-d, %Y')
           sed "s/__LAST_UPDATED__/$UPDATED/g" index.html > _site/index.html
+      - name: Verify staged files
+        run: |
+          echo "Files in _site:"
+          ls -lh _site/
+          echo "Checking ZIP file:"
+          test -s _site/zipcodes.geojson
+          echo "ZIP file exists and is not empty"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
