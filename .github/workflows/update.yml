@@ -52,6 +52,12 @@ jobs:
         with:
           node-version: 22
       - run: node split_zipcodes_by_county.js
+            - name: Verify county ZIP files
+        run: |
+          echo "ZIP county folder:"
+          ls -lah zip_by_county/
+          echo "Number of county ZIP files:"
+          find zip_by_county -name "*.geojson" | wc -l
 
       # 4. publish so index.html loads the new data
       - name: Stage site
@@ -68,6 +74,12 @@ jobs:
           echo "Checking ZIP file:"
           test -s _site/zipcodes.geojson
           echo "ZIP file exists and is not empty"
+      - name: Verify staged county ZIP files
+        run: |
+          echo "Staged county ZIP folder:"
+          ls -lah _site/zip_by_county/
+          echo "Number of staged county ZIP files:"
+          find _site/zip_by_county -name "*.geojson" | wc -l
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
