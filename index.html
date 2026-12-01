@@ -280,7 +280,7 @@
 
   <div id="data-source">Source: Nature Health, John's Hopkins University. <br>State and county measles case numbers as of __LAST_UPDATED__.<br><i>Data provided through a collaboration of researchers from Boston Children’s Hospital, Harvard Medical School, and Icahn School of Medicine at Mount Sinai.<br>
   Dashboard resources provided by Boston Children’s Hospital and the <a href="https://healthmap.org/measles/" target="_blank" rel="noopener noreferrer">Health Map team.</a><br>Map design and data integration by Maggie Green, ABC Owned TV Stations Data Team</i><br>
-Note: Vaccination percentages are estimated and may vary from figures reported by other sources. TEST2
+Note: Vaccination percentages are estimated and may vary from figures reported by other sources. TEST3
 </div>
 
   <div id="legend">
@@ -565,30 +565,54 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
         } else {
           let dataToSearch = zipData;
 
+
           console.log('[ZIP DEBUG] About to check whether ZIP data needs loading');
+          console.log('[ZIP DEBUG] offlineSearch called:', queryString);
+          console.log('[ZIP DEBUG] Search mode:', mode);
+          console.log('[ZIP DEBUG] isMobile:', isMobile);
+          console.log('[ZIP DEBUG] zipData features:', zipData?.features?.length);
+
 
           if (isMobile && (!dataToSearch || !dataToSearch.features || dataToSearch.features.length === 0)) {
             if (!zipSearchDataPromise) {
-              zipSearchDataPromise = fetch('zipcodes.geojson', { cache: 'force-cache' })
-                .then(r => {
-                  console.log('[ZIP SEARCH] HTTP status:', r.status, r.statusText);
+              const zipUrl = new URL('zipcodes.geojson', window.location.href).href;
 
-                  if (!r.ok) {
-                    throw new Error(`HTTP ${r.status}: ${r.statusText}`);
-                  }
+            console.log('[ZIP DEBUG] Current page:', window.location.href);
+            console.log('[ZIP DEBUG] Fetching:', zipUrl);
 
-                  return r.json();
-               })
+            zipSearchDataPromise = fetch(zipUrl, {
+              cache: 'no-store'
+            })
+              .then(r => {
+                console.log('[ZIP SEARCH] HTTP status:', r.status, r.statusText);
+
+                if (!r.ok) {
+                  throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+                }
+
+                return r.json();
+              })
               .then(data => {
-                console.log('[ZIP SEARCH] Loaded ZIP features:', data.features?.length);
-                console.log('[ZIP SEARCH] First ZIP properties:', data.features?.[0]?.properties);
+                console.log(
+                  '[ZIP SEARCH] Loaded ZIP features:',
+                  data.features?.length
+                );
+                console.log(
+                  '[ZIP SEARCH] First ZIP properties:',
+                data.features?.[0]?.properties
+                );
+
                 return data;
               })
               .catch(err => {
-                console.error('[ZIP SEARCH] Failed to load zipcodes.geojson:', err);
+                console.error(
+                  '[ZIP SEARCH] Failed to load zipcodes.geojson:',
+                  err
+                );
                 return null;
               });
-            }
+          }
+
             zipSearchDataCache = zipSearchDataCache || await zipSearchDataPromise;
             dataToSearch = zipSearchDataCache || { type: 'FeatureCollection', features: [] };
           }
