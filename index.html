@@ -561,7 +561,7 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
 
           if (isMobile && (!dataToSearch || !dataToSearch.features || dataToSearch.features.length === 0)) {
             if (!zipSearchDataPromise) {
-              zipSearchDataPromise = fetch('zipcodes.geojson', { cache: 'force-cache' })
+              zipSearchDataPromise = fetch('zipcodes.geojson', { cache: 'no-cache' })
               .then(r => r.ok ? r.json() : null)
               .catch(() => null);
             }
@@ -633,7 +633,7 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
               let countyName = null;
 
               try {
-                const resIndex = await fetch('zipcodes.geojson', { cache: 'force-cache' });
+                const resIndex = await fetch('zipcodes.geojson', { cache: 'no-cache' });
                 if (resIndex.ok) {
                   const allZips = await resIndex.json();
                   const zipMeta = allZips.features.find(f => String(f.properties.zcta5) === zipId);
