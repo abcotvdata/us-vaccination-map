@@ -1,30 +1,32 @@
+
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8" />
   <title>US Vaccination Map</title>
   <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
-  
-  <!-- Load MapLibre GL JS (the open-source fork of Mapbox GL JS v1) -->
+
   <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
   <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
-
-  <!-- Mapbox Geocoder alternative for MapLibre -->
   <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
-
-  
 
   <style>
     body { margin: 0; padding: 0; }
     #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+
     #search-toggle {
-      position: absolute; top: 10px; left: 10px; z-index: 2;
-      background: white; border-radius: 6px; padding: 5px 10px;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: white;
+      border-radius: 6px;
+      padding: 5px 10px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.2);
       font-family: sans-serif;
     }
 
-    .mapboxgl-ctrl-top-right {z-index: 10; }
+    .mapboxgl-ctrl-top-right { z-index: 10; }
 
     #data-source {
       position: absolute;
@@ -69,7 +71,7 @@
     }
 
     .legend-color {
-      display: inline-block; 
+      display: inline-block;
       width: 14px;
       height: 14px;
       border-radius: 2px;
@@ -119,7 +121,6 @@
       background: #f2f2f2;
     }
 
-
     @media (max-width: 768px) {
       #data-source {
         font-size: 10px;
@@ -133,6 +134,7 @@
         bottom: 90px;
         padding: 6px 8px;
       }
+
       .legend-color {
         width: 12px;
         height: 12px;
@@ -145,7 +147,7 @@
         font-size: 14px;
       }
 
-       #search-box {
+      #search-box {
         top: 60px;
         left: 10px;
         width: 80%;
@@ -171,13 +173,9 @@
         font-size: 14px !important;
         margin: 0 0 4px 0 !important;
       }
-
     }
 
-    /* Extra-tight embed mode: small iframe (height < 500px) */
     @media (max-height: 499px) {
-
-      /* Make source smaller */
       #data-source {
         font-size: 9px;
         line-height: 1.15;
@@ -187,28 +185,25 @@
         max-width: calc(100% - 12px);
       }
 
-      /* Make legend smaller + horizontal */
       #legend {
-        bottom: 50px;              /* keep it above source */
+        bottom: 50px;
         left: 6px;
-        right: 6px;                /* allow it to stretch */
+        right: 6px;
         width: auto;
         font-size: 9px;
         padding: 5px 6px;
         display: flex;
         align-items: center;
         gap: 8px;
-        flex-wrap: wrap;           /* wraps nicely if super narrow */
+        flex-wrap: wrap;
       }
 
-      /* Title becomes inline so it doesn't take a whole row */
       #legend .legend-title {
         margin: 0;
         font-weight: 700;
         white-space: nowrap;
       }
 
-      /* Turn legend items into horizontal chips */
       #legend .legend-item {
         display: inline-flex;
         align-items: center;
@@ -223,15 +218,14 @@
         border-radius: 2px;
       }
 
-
-           #search-toggle {
+      #search-toggle {
         top: 10px;
         left: 10px;
         padding: 4px 8px;
         font-size: 10px;
       }
 
-       #search-box {
+      #search-box {
         top: 40px;
         left: 10px;
         width: 80%;
@@ -257,17 +251,13 @@
         font-size: 11px !important;
         margin: 0 0 4px 0 !important;
       }
-
-
-
     }
-
-
   </style>
 </head>
 
 <body>
   <div id="map"></div>
+
   <div id="search-toggle">
     <label><input type="radio" name="searchMode" value="county"> County</label>
     <label><input type="radio" name="searchMode" value="zip" checked> ZIP Code</label>
@@ -278,14 +268,24 @@
     <div id="search-suggestions"></div>
   </div>
 
-  <div id="data-source">Source: Nature Health, John's Hopkins University. <br>State and county measles case numbers as of __LAST_UPDATED__.<br><i>Data provided through a collaboration of researchers from Boston Children’s Hospital, Harvard Medical School, and Icahn School of Medicine at Mount Sinai.<br>
-  Dashboard resources provided by Boston Children’s Hospital and the <a href="https://healthmap.org/measles/" target="_blank" rel="noopener noreferrer">Health Map team.</a><br>Map design and data integration by Maggie Green, ABC Owned TV Stations Data Team</i><br>
-Note: Vaccination percentages are estimated and may vary from figures reported by other sources. TEST5
-</div>
+  <div id="data-source">
+    Source: Nature Health, John's Hopkins University.
+    <br>State and county measles case numbers as of __LAST_UPDATED__.
+    <br>
+    <i>
+      Data provided through a collaboration of researchers from Boston Children’s Hospital, Harvard Medical School, and Icahn School of Medicine at Mount Sinai.
+      <br>
+      Dashboard resources provided by Boston Children’s Hospital and the
+      <a href="https://healthmap.org/measles/" target="_blank" rel="noopener noreferrer">Health Map team.</a>
+      <br>
+      Map design and data integration by Maggie Green, ABC Owned TV Stations Data Team
+    </i>
+    <br>
+    Note: Vaccination percentages are estimated and may vary from figures reported by other sources. TEST6
+  </div>
 
   <div id="legend">
     <div class="legend-title">Measles Risk Level</div>
-
     <div class="legend-item">
       <span class="legend-color" style="background:#89cff1"></span>
       Lowest Risk
@@ -298,28 +298,22 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
       <span class="legend-color" style="background:#5293bb"></span>
       Medium Risk
     </div>
-      <div class="legend-item">
+    <div class="legend-item">
       <span class="legend-color" style="background:#1b2d86"></span>
       Higher Risk
     </div>
-      <div class="legend-item">
+    <div class="legend-item">
       <span class="legend-color" style="background:#06124d"></span>
       Very High Risk
     </div>
   </div>
 
-
   <script>
-
-    //detect mobile
-
+    // Detect mobile
     function detectMobile() {
       const smallScreen = window.matchMedia("(max-width: 768px)").matches;
-
-      // iPadOS sometimes reports desktop UA
       const iPadOS = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
 
-      // Touch devices (mobile/tablet)
       const isTouch =
         "ontouchstart" in window ||
         (navigator.maxTouchPoints && navigator.maxTouchPoints > 0);
@@ -328,36 +322,42 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
     }
 
     const inIframe = (() => {
-      try { return window.self !== window.top; } catch (e) { return true; }
+      try {
+        return window.self !== window.top;
+      } catch (e) {
+        return true;
+      }
     })();
 
-    //Key change: only force "mobile behavior" in iframe if it's touch-capable
     const isMobile = detectMobile() && (inIframe ? true : true);
 
-    console.log("isMobile:", isMobile, "inIframe:", inIframe, "innerWidth:", window.innerWidth);
+    console.log(
+      "isMobile:",
+      isMobile,
+      "inIframe:",
+      inIframe,
+      "innerWidth:",
+      window.innerWidth
+    );
 
+    mapboxgl.accessToken =
+      'pk.eyJ1IjoiaGVhbHRobWFwIiwiYSI6ImNta2JvanY5dzA2OHozZ3B2dWpmdnQxc3QifQ.SBGLAVdOqXOlhLILTroX6A';
 
-
-
-    //mapboxgl.accessToken = 'pk.eyJ1IjoiaGVhbHRobWFwIiwiYSI6ImNta2N5djE4ajA2enEzZ3E3bzBvNWt4MXoifQ.doGW0GKdz-hzNtLM3YgReQ';
-    mapboxgl.accessToken = 'pk.eyJ1IjoiaGVhbHRobWFwIiwiYSI6ImNta2JvanY5dzA2OHozZ3B2dWpmdnQxc3QifQ.SBGLAVdOqXOlhLILTroX6A'
-
-
-    //create the map
     const map = new mapboxgl.Map({
       container: 'map',
       style: 'https://api.mapbox.com/styles/v1/mapbox/light-v10?access_token=pk.eyJ1IjoiaGVhbHRobWFwIiwiYSI6ImNta2JvanY5dzA2OHozZ3B2dWpmdnQxc3QifQ.SBGLAVdOqXOlhLILTroX6A',
-      center: isMobile ? [-96,37.5] : [-98, 38.5],
-      zoom: isMobile ? 3:4,
+      center: isMobile ? [-96, 37.5] : [-98, 38.5],
+      zoom: isMobile ? 3 : 4,
       minzoom: 2,
       maxzoom: 12
     });
 
-    
-    //add zoom and rotation
     map.addControl(new mapboxgl.NavigationControl(), 'top-right');
 
-    const popup = new mapboxgl.Popup({ closeButton: false, closeOnClick: false });
+    const popup = new mapboxgl.Popup({
+      closeButton: false,
+      closeOnClick: false
+    });
 
     function hideMapTitle() {
       const title = document.getElementById('map-title');
@@ -372,20 +372,21 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
     let zipSearchDataCache = null;
     let zipSearchDataPromise = null;
 
-    
-    //county layer
+    // County layer
     map.on('load', async () => {
       const countyResponse = await fetch('counties.geojson');
-      countyData = await countyResponse.json()
+      countyData = await countyResponse.json();
+
       countyData.features.forEach(f => {
-        if (f.properties.mean_vaccination_rate_county == null)
+        if (f.properties.mean_vaccination_rate_county == null) {
           f.properties.mean_vaccination_rate_county = 0;
+        }
       });
 
       map.addSource('counties', {
         type: 'geojson',
-        data: countyData 
-    });
+        data: countyData
+      });
 
       map.addLayer({
         id: 'county-fill',
@@ -394,7 +395,8 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
         maxzoom: 7,
         paint: {
           'fill-color': [
-            'match', ['get', 'risk_level_county'],
+            'match',
+            ['get', 'risk_level_county'],
             'Lowest Risk (85%+)', '#89cff1',
             'Lower Risk (80–84% vaccinated)', '#6eb1d6',
             'Medium Risk (70–79% vaccinated)', '#5293bb',
@@ -411,77 +413,78 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
         type: 'line',
         source: 'counties',
         maxzoom: 9,
-        paint: { 'line-color': '#555', 'line-width': 0.5 }
+        paint: {
+          'line-color': '#555',
+          'line-width': 0.5
+        }
       });
-
 
       function raiseBasemapLabelsAboveCounty() {
         const style = map.getStyle();
         if (!style || !style.layers) return;
 
-          const labelIds = [];
-          const boundaryIds = [];
+        const labelIds = [];
+        const boundaryIds = [];
 
-          for (const layer of style.layers) {
-            const id = layer.id || '';
+        for (const layer of style.layers) {
+          const id = layer.id || '';
 
-            // Labels
-            if (layer.type === 'symbol') {
-              if (
-                id.includes('place') ||
-                id.includes('settlement') ||
-                id.includes('state') ||
-                id.includes('country')
-              ) {
-                labelIds.push(id);
-              }
-            }
-
-            // Boundaries (state outlines etc.)
-            if (layer.type === 'line') {
-              if (
-                id.includes('admin-1') ||
-                id.includes('boundary')
-              ) {
-                boundaryIds.push(id);
-              }
+          if (layer.type === 'symbol') {
+            if (
+              id.includes('place') ||
+              id.includes('settlement') ||
+              id.includes('state') ||
+              id.includes('country')
+            ) {
+              labelIds.push(id);
             }
           }
 
-          // Move boundaries & labels to the very top (above your county fill)
-          boundaryIds.forEach(id => { try { map.moveLayer(id); } catch (e) {} });
-          labelIds.forEach(id => { try { map.moveLayer(id); } catch (e) {} });
+          if (layer.type === 'line') {
+            if (
+              id.includes('admin-1') ||
+              id.includes('boundary')
+            ) {
+              boundaryIds.push(id);
+            }
+          }
+        }
 
-          console.log('Moved label layers above county:', labelIds);
-          console.log('Moved boundary layers above county:', boundaryIds);
+        boundaryIds.forEach(id => {
+          try { map.moveLayer(id); } catch (e) {}
+        });
+
+        labelIds.forEach(id => {
+          try { map.moveLayer(id); } catch (e) {}
+        });
+
+        console.log('Moved label layers above county:', labelIds);
+        console.log('Moved boundary layers above county:', boundaryIds);
       }
 
-      // Call after county-fill is added:
       raiseBasemapLabelsAboveCounty();
 
-      // Re-run if style reloads for any reason
-      // map.on('styledata', () => {
-      //  if (map.getLayer('county-fill')) raiseBasemapLabelsAboveCounty();
-      // });
-
-
-      //const zipResponse = await fetch('zipcodes.geojson');
-      //zipData = await zipResponse.json()
-      
-      //map.addSource('zipcodes', { type: 'geojson', data: zipData });
-
+      // Desktop loads full ZIP data. Mobile starts with an empty source.
       if (!isMobile) {
-        // Desktop: load full ZIP dataset
         const zipResponse = await fetch('zipcodes.geojson');
         zipData = await zipResponse.json();
 
-        map.addSource('zipcodes', { type: 'geojson', data: zipData });
+        map.addSource('zipcodes', {
+          type: 'geojson',
+          data: zipData
+        });
       } else {
-        // Mobile: start with an empty placeholder source
         console.log('(MOBILE) Skipping full ZIP load, initializing empty ZIP layer');
-        zipData = { type: 'FeatureCollection', features: [] };
 
-        map.addSource('zipcodes', { type: 'geojson', data: zipData });
+        zipData = {
+          type: 'FeatureCollection',
+          features: []
+        };
+
+        map.addSource('zipcodes', {
+          type: 'geojson',
+          data: zipData
+        });
       }
 
       map.addLayer({
@@ -491,7 +494,8 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
         minzoom: 7,
         paint: {
           'fill-color': [
-            'match', ['get', 'risk_level_zcta'],
+            'match',
+            ['get', 'risk_level_zcta'],
             'Lowest Risk (85%+)', '#89cff1',
             'Lower Risk (80–84% vaccinated)', '#6eb1d6',
             'Medium Risk (70–79% vaccinated)', '#5293bb',
@@ -508,54 +512,82 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
         type: 'line',
         source: 'zipcodes',
         minzoom: 7,
-        paint: { 'line-color': '#444', 'line-width': 0.3 }
+        paint: {
+          'line-color': '#444',
+          'line-width': 0.3
+        }
       });
-      
+
       raiseBasemapLabelsAboveCounty();
 
-      // Hover tooltip
+      // County tooltip
       map.on('mousemove', 'county-fill', e => {
         map.getCanvas().style.cursor = 'pointer';
         const f = e.features[0];
+
         popup.setLngLat(e.lngLat)
-          .setHTML(`<h1>${f.properties.county_state}</h1><br><b>Under 5 Vaccination Estimate:</b> ${f.properties.mean_vaccination_rate_county}%<br><b>Risk Level:</b> ${f.properties.risk_level_county}<br><b>State Measles Cases in 2026:</b> ${f.properties.state_cases_2026}<br><b>County Measles Cases in 2026:</b> ${f.properties.county_cases_2026}`)
+          .setHTML(
+            `<h1>${f.properties.county_state}</h1>
+            <br><b>Under 5 Vaccination Estimate:</b> ${f.properties.mean_vaccination_rate_county}%
+            <br><b>Risk Level:</b> ${f.properties.risk_level_county}
+            <br><b>State Measles Cases in 2026:</b> ${f.properties.state_cases_2026}
+            <br><b>County Measles Cases in 2026:</b> ${f.properties.county_cases_2026}`
+          )
           .addTo(map);
       });
-      map.on('mouseleave', 'county-fill', () => popup.remove()); //map.getCanvas().style.cursor = ''; });
 
-    
-      
+      map.on('mouseleave', 'county-fill', () => popup.remove());
 
-      // Tooltip for ZIPs
+      // ZIP tooltip
       map.on('mousemove', 'zip-fill', e => {
         const f = e.features[0];
+
         popup.setLngLat(e.lngLat)
-          .setHTML(`<h1>ZIP ${f.properties.zcta5}</h1><br><b>Zip Code Risk Level:</b> ${f.properties.risk_level_zcta}<br><b>County Risk Level:</b> ${f.properties.risk_level_county}<br><b>State Measles Cases in 2026</b>: ${f.properties.state_cases_2026}<br><b>County Measles Cases in 2026:</b> ${f.properties.county_cases_2026} `)
+          .setHTML(
+            `<h1>ZIP ${f.properties.zcta5}</h1>
+            <br><b>Zip Code Risk Level:</b> ${f.properties.risk_level_zcta}
+            <br><b>County Risk Level:</b> ${f.properties.risk_level_county}
+            <br><b>State Measles Cases in 2026:</b> ${f.properties.state_cases_2026}
+            <br><b>County Measles Cases in 2026:</b> ${f.properties.county_cases_2026}`
+          )
           .addTo(map);
       });
-      map.on('mouseleave', 'zip-fill', () => popup.remove()); //map.getCanvas().style.cursor = ''})
-      // ✅ CHANGE: Offline search helper (replaces MaplibreGeocoder)
+
+      map.on('mouseleave', 'zip-fill', () => popup.remove());
+
+      // Offline search helper
       async function offlineSearch(queryString) {
         console.log('[ZIP DEBUG] offlineSearch called:', queryString);
-        console.log('[ZIP DEBUG] Search mode:',
+        console.log(
+          '[ZIP DEBUG] Search mode:',
           document.querySelector('input[name="searchMode"]:checked')?.value
         );
         console.log('[ZIP DEBUG] isMobile:', isMobile);
         console.log('[ZIP DEBUG] zipData features:', zipData?.features?.length);
+
         const results = [];
         const mode = document.querySelector('input[name="searchMode"]:checked').value;
         const q = (queryString || '').trim().toLowerCase();
+
         if (!q) return results;
 
         if (mode === 'county') {
           countyData.features.forEach(f => {
             const name = (f.properties.county_state || '').toLowerCase();
+
             if (name.includes(q)) {
               let center = [-98, 38.5];
-              try { center = turf.center(f).geometry.coordinates; } catch (e) {}
+
+              try {
+                center = turf.center(f).geometry.coordinates;
+              } catch (e) {}
+
               results.push({
                 type: 'Feature',
-                geometry: { type: 'Point', coordinates: center },
+                geometry: {
+                  type: 'Point',
+                  coordinates: center
+                },
                 place_name: f.properties.county_state,
                 center,
                 properties: f.properties
@@ -565,75 +597,76 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
         } else {
           let dataToSearch = zipData;
 
-
-          console.log('[ZIP DEBUG] About to check whether ZIP data needs loading');
-          console.log('[ZIP DEBUG] offlineSearch called:', queryString);
-          console.log('[ZIP DEBUG] Search mode:', mode);
-          console.log('[ZIP DEBUG] isMobile:', isMobile);
-          console.log('[ZIP DEBUG] zipData features:', zipData?.features?.length);
-
-
-          if (isMobile && (!dataToSearch || !dataToSearch.features || dataToSearch.features.length === 0)) {
+          if (
+            isMobile &&
+            (!dataToSearch || !dataToSearch.features || dataToSearch.features.length === 0)
+          ) {
             if (!zipSearchDataPromise) {
               const zipUrl = new URL('zipcodes.geojson', window.location.href).href;
 
-            console.log('[ZIP DEBUG] Current page:', window.location.href);
-            console.log('[ZIP DEBUG] Fetching:', zipUrl);
+              console.log('[ZIP DEBUG] Current page:', window.location.href);
+              console.log('[ZIP DEBUG] Fetching:', zipUrl);
 
-            zipSearchDataPromise = fetch(zipUrl, {
-              cache: 'no-store'
-            })
-              .then(r => {
-                console.log('[ZIP SEARCH] HTTP status:', r.status, r.statusText);
-
-                if (!r.ok) {
-                  throw new Error(`HTTP ${r.status}: ${r.statusText}`);
-                }
-
-                return r.json();
+              zipSearchDataPromise = fetch(zipUrl, {
+                cache: 'no-store'
               })
-              .then(data => {
-                console.log(
-                  '[ZIP SEARCH] Loaded ZIP features:',
-                  data.features?.length
-                );
-                console.log(
-                  '[ZIP SEARCH] First ZIP properties:',
-                data.features?.[0]?.properties
-                );
+                .then(r => {
+                  console.log('[ZIP SEARCH] HTTP status:', r.status, r.statusText);
 
-                return data;
-              })
-              .catch(err => {
-                console.error(
-                  '[ZIP SEARCH] Failed to load zipcodes.geojson:',
-                  err
-                );
-                return null;
-              });
-          }
+                  if (!r.ok) {
+                    throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+                  }
+
+                  return r.json();
+                })
+                .then(data => {
+                  console.log(
+                    '[ZIP SEARCH] Loaded ZIP features:',
+                    data.features?.length
+                  );
+
+                  console.log(
+                    '[ZIP SEARCH] First ZIP properties:',
+                    data.features?.[0]?.properties
+                  );
+
+                  return data;
+                })
+                .catch(err => {
+                  console.error('[ZIP SEARCH] Failed to load zipcodes.geojson:', err);
+                  zipSearchDataPromise = null;
+                  return null;
+                });
+            }
 
             zipSearchDataCache = zipSearchDataCache || await zipSearchDataPromise;
-            dataToSearch = zipSearchDataCache || { type: 'FeatureCollection', features: [] };
+
+            dataToSearch = zipSearchDataCache || {
+              type: 'FeatureCollection',
+              features: []
+            };
           }
 
           const seenZips = new Set();
 
           (dataToSearch.features || []).forEach(f => {
-            
             const zip = String(f.properties.zcta5 || '').padStart(5, '0');
 
             if (zip.startsWith(q) && !seenZips.has(zip)) {
               seenZips.add(zip);
 
               let center = [-98, 38.5];
+
               try {
-              center = turf.center(f).geometry.coordinates;
+                center = turf.center(f).geometry.coordinates;
               } catch (e) {}
 
               results.push({
                 type: 'Feature',
-                geometry: { type: 'Point', coordinates: center },
+                geometry: {
+                  type: 'Point',
+                  coordinates: center
+                },
                 place_name: `ZIP ${zip}`,
                 center,
                 properties: f.properties
@@ -645,9 +678,17 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
         return results.slice(0, 8);
       }
 
-      // ✅ CHANGE: This is your old geocoder.on('result') logic, moved into a function
+      // Handle selected search result
       async function handleSearchResult(feature) {
         if (!feature || !feature.center) return;
+
+        // Clear the previous search highlight
+        if (map.getSource('search-highlight')) {
+          map.getSource('search-highlight').setData({
+            type: 'FeatureCollection',
+            features: []
+          });
+        }
 
         const isZip = !!feature.properties.zcta5;
         const zoomLevel = isZip ? 12 : 8;
@@ -658,102 +699,94 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
           essential: true
         });
 
-        map.once('moveend', () => console.log('Zoom level:', map.getZoom()));
+        map.once('moveend', () => {
+          console.log('Zoom level:', map.getZoom());
+        });
 
-        let currentZipData = zipData; // in-memory reference
+        let currentZipData = zipData;
 
+        // Desktop ZIP data handling
         if (!isMobile && isZip && map.getSource('zipcodes')) {
           console.log('Restoring full ZIP dataset before ZIP search...');
+
           if (currentZipData && currentZipData.features?.length) {
             map.getSource('zipcodes').setData(currentZipData);
           } else {
             const zipResponse = await fetch('zipcodes.geojson');
             const fullZipData = await zipResponse.json();
+
             zipData = fullZipData;
             currentZipData = fullZipData;
+
             map.getSource('zipcodes').setData(fullZipData);
           }
         } else if (isMobile && isZip && map.getSource('zipcodes')) {
-          console.log('(MOBILE) Skipping full ZIP dataset to preserve performance');
+          console.log('(MOBILE) Loading only the selected ZIP county file');
         }
 
-        // highlight effect
         let highlightFeature = null;
 
         if (isZip) {
-          if (isMobile && (!currentZipData || !currentZipData.features?.length)) {
+          // Mobile: load the county file for EVERY selected ZIP.
+          // This avoids retaining the previous county's ZIP data.
+          if (isMobile) {
             try {
-              console.log(`(MOBILE) ZIP data empty - fetching county ZIP layer for highlight.`);
-              const zipId = String(feature.properties.zcta5);
-              let countyName = null;
-
-              // try {
-              //  const resIndex = await fetch('zipcodes.geojson', { cache: 'force-cache' });
-              //  if (resIndex.ok) {
-              //    const allZips = await resIndex.json();
-              //    const zipMeta = allZips.features.find(f => String(f.properties.zcta5) === zipId);
-              //    if (zipMeta && zipMeta.properties.county_state) {
-              //      countyName = zipMeta.properties.county_state
-              //        .toLowerCase()
-              //        .replace(/\s+/g, '_')
-              //        .replace(/,/g, '');
-              //    }
-              //  }
-              //} catch (err) {
-              //  console.warn(`(MOBILE) Could not read zipcodes index for county lookup`, err);
-              //}
-
-              // Get county directly from the selected ZIP search result
+              const zipId = String(feature.properties.zcta5 || '').padStart(5, '0');
               const countyState = feature.properties.county_state;
 
-              console.log('[ZIP DEBUG] Selected ZIP:', feature.properties.zcta5);
-              console.log('[ZIP DEBUG] County/state from search result:', countyState);
+              console.log('[ZIP DEBUG] Selected ZIP:', zipId);
+              console.log('[ZIP DEBUG] County/state:', countyState);
 
-              if (countyState) {
-                countyName = countyState
+              if (!countyState) {
+                console.warn('[ZIP DEBUG] Selected ZIP has no county_state property');
+              } else {
+                const countyName = countyState
                   .toLowerCase()
                   .replace(/\s+/g, '_')
                   .replace(/,/g, '')
                   .trim();
 
-                console.log('[ZIP DEBUG] County filename:', countyName);
-              } else {
-                console.warn('[ZIP DEBUG] Selected ZIP has no county_state property');
-              }
-
-              if (!countyName) {
-                console.warn(`(MOBILE) Could not determine county for ZIP ${zipId}`);
-              } else {
                 const countyFile = `zip_by_county/${countyName}.geojson`;
-                console.log(`(MOBILE) Loading county ZIP file for highlight: ${countyFile}`);
 
-                const res = await fetch(countyFile, { cache: 'no-store' });
-                if (res.ok) {
-                  const countyZipData = await res.json();
-                  console.log(`(MOBILE) Loaded county ZIPs for highlight (${countyZipData.features.length} total).`);
-                  currentZipData = countyZipData;
+                console.log('[ZIP DEBUG] Loading county ZIP file:', countyFile);
 
-                  if (map.getSource('zipcodes')) map.getSource('zipcodes').setData(countyZipData);
-                } else {
-                  console.warn(`(MOBILE) Could not fetch county ZIP file for highlight: ${countyFile}`);
+                const res = await fetch(
+                  new URL(countyFile, window.location.href).href,
+                  { cache: 'no-store' }
+                );
+
+                if (!res.ok) {
+                  throw new Error(`County ZIP fetch failed: ${res.status}`);
+                }
+
+                const countyZipData = await res.json();
+
+                console.log(
+                  '[ZIP DEBUG] Loaded county ZIP features:',
+                  countyZipData.features?.length
+                );
+
+                currentZipData = countyZipData;
+
+                if (map.getSource('zipcodes')) {
+                  map.getSource('zipcodes').setData(countyZipData);
                 }
               }
             } catch (err) {
-              console.error(`(MOBILE) Failed to fetch county ZIP data for highlight`, err);
+              console.error('[ZIP DEBUG] Failed to load county ZIP data:', err);
             }
           }
 
-          //highlightFeature = currentZipData.features.find(
-          //  f => String(f.properties.zcta5) === String(feature.properties.zcta5)
-          //);
-          highlightFeature = (currentZipData.features || []).find(
-            f => String(f.properties.zcta5).padStart(5, '0') ===
-                String(feature.properties.zcta5).padStart(5, '0')
+          highlightFeature = (currentZipData?.features || []).find(
+            f =>
+              String(f.properties.zcta5).padStart(5, '0') ===
+              String(feature.properties.zcta5).padStart(5, '0')
           );
         } else {
           highlightFeature = countyData.features.find(
-            f => (f.properties.county_state || '').trim().toLowerCase() ===
-                 (feature.properties.county_state || '').trim().toLowerCase()
+            f =>
+              (f.properties.county_state || '').trim().toLowerCase() ===
+              (feature.properties.county_state || '').trim().toLowerCase()
           );
         }
 
@@ -768,7 +801,10 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
           if (map.getSource('search-highlight')) {
             map.getSource('search-highlight').setData(highlightData);
           } else {
-            map.addSource('search-highlight', { type: 'geojson', data: highlightData });
+            map.addSource('search-highlight', {
+              type: 'geojson',
+              data: highlightData
+            });
           }
 
           if (!map.getLayer('search-highlight-line')) {
@@ -776,19 +812,24 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
               id: 'search-highlight-line',
               type: 'line',
               source: 'search-highlight',
-              paint: { 'line-color': '#ff6600', 'line-width': 3 }
+              paint: {
+                'line-color': '#ff6600',
+                'line-width': 3
+              }
             });
           }
         }
 
-        // county level filtering
+        // County-level filtering
         if (feature.properties && feature.properties.county_state && !isZip) {
           const selectedCounty = feature.properties.county_state;
+
           console.log('Filtering ZIP codes for:', selectedCounty);
 
-          const countyFeature = countyData.features.find(f =>
-            (f.properties.county_state || '').trim().toLowerCase() ===
-            (selectedCounty || '').trim().toLowerCase()
+          const countyFeature = countyData.features.find(
+            f =>
+              (f.properties.county_state || '').trim().toLowerCase() ===
+              (selectedCounty || '').trim().toLowerCase()
           );
 
           if (!countyFeature || !countyFeature.geometry) {
@@ -798,13 +839,13 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
 
           let countyGeoms = [];
 
-          if (countyFeature.geometry.type === "Polygon") {
+          if (countyFeature.geometry.type === 'Polygon') {
             countyGeoms = [countyFeature.geometry];
-          } else if (countyFeature.geometry.type === "MultiPolygon") {
+          } else if (countyFeature.geometry.type === 'MultiPolygon') {
             const flat = turf.flatten(countyFeature);
             countyGeoms = flat.features.map(f => f.geometry);
           } else {
-            console.warn("Unexpected county geometry type:", countyFeature.geometry.type);
+            console.warn('Unexpected county geometry type:', countyFeature.geometry.type);
             return;
           }
 
@@ -822,6 +863,7 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
               if (window._activeZipAbortController) {
                 window._activeZipAbortController.abort();
               }
+
               window._activeZipAbortController = new AbortController();
 
               const res = await fetch(`zip_by_county/${countyFile}`, {
@@ -830,45 +872,70 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
               });
 
               if (!res.ok) {
-                console.warn(`(MOBILE) Could not fetch ${countyFile} - status: ${res.status}`);
+                console.warn(
+                  `(MOBILE) Could not fetch ${countyFile} - status: ${res.status}`
+                );
                 return;
               }
 
               const countyZipData = await res.json();
+
               if (!countyZipData || !countyZipData.features?.length) {
                 console.warn(`(MOBILE) No ZIP features found for ${selectedCounty}`);
                 return;
               }
 
-              console.log(`(MOBILE) Loaded ${countyZipData.features.length} ZIPs for ${selectedCounty}`);
+              console.log(
+                `(MOBILE) Loaded ${countyZipData.features.length} ZIPs for ${selectedCounty}`
+              );
+
               if (map.getSource('zipcodes')) {
                 map.getSource('zipcodes').setData(countyZipData);
               }
+
               requestAnimationFrame(() => map.triggerRepaint());
             } catch (err) {
               if (err.name === 'AbortError') {
                 console.log('(MOBILE) Previous ZIP fetch aborted');
               } else {
-                console.error(`(MOBILE) Error loading county ZIPs for ${selectedCounty}:`, err);
+                console.error(
+                  `(MOBILE) Error loading county ZIPs for ${selectedCounty}:`,
+                  err
+                );
               }
             }
           } else {
-            // Desktop: In-memory filtering
+            // Desktop: in-memory filtering
             const filteredZips = zipData.features
-              .map(z => ({ ...z, properties: { ...z.properties } }))
+              .map(z => ({
+                ...z,
+                properties: { ...z.properties }
+              }))
               .filter(zip => {
                 try {
                   const centroid = turf.center(zip);
                   const zipBbox = turf.bbox(zip);
-                  if (!turf.booleanDisjoint(turf.bboxPolygon(countyBbox), turf.bboxPolygon(zipBbox))) {
+
+                  if (
+                    !turf.booleanDisjoint(
+                      turf.bboxPolygon(countyBbox),
+                      turf.bboxPolygon(zipBbox)
+                    )
+                  ) {
                     if (countyGeoms.some(g => turf.booleanPointInPolygon(centroid, g))) {
                       return true;
                     }
+
                     return countyGeoms.some(g => turf.booleanIntersects(zip, g));
                   }
+
                   return false;
                 } catch (err) {
-                  console.warn("turf test failed for ZIP", zip.properties.zcta5, err);
+                  console.warn(
+                    'turf test failed for ZIP',
+                    zip.properties.zcta5,
+                    err
+                  );
                   return false;
                 }
               });
@@ -882,17 +949,19 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
           }
         }
       }
+
       const searchInput = document.getElementById('search-input');
       const suggestionsEl = document.getElementById('search-suggestions');
 
       function renderSuggestions(features) {
         suggestionsEl.innerHTML = '';
+
         if (!features.length) {
           suggestionsEl.style.display = 'none';
           return;
         }
 
-        features.forEach((f) => {
+        features.forEach(f => {
           const div = document.createElement('div');
           div.className = 'suggestion-item';
           div.textContent = f.place_name;
@@ -900,6 +969,7 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
           div.addEventListener('click', async () => {
             suggestionsEl.style.display = 'none';
             searchInput.value = f.place_name;
+
             await handleSearchResult(f);
             hideMapTitle();
           });
@@ -911,8 +981,10 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
       }
 
       let searchDebounce;
+
       searchInput.addEventListener('input', () => {
         clearTimeout(searchDebounce);
+
         searchDebounce = setTimeout(async () => {
           const features = await offlineSearch(searchInput.value);
           renderSuggestions(features);
@@ -920,9 +992,10 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
       });
 
       // Enter picks first suggestion
-      searchInput.addEventListener('keydown', async (e) => {
+      searchInput.addEventListener('keydown', async e => {
         if (e.key === 'Enter') {
           const first = suggestionsEl.querySelector('.suggestion-item');
+
           if (first) {
             first.click();
             e.preventDefault();
@@ -931,21 +1004,21 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
       });
 
       // Click outside closes suggestions
-      document.addEventListener('click', (e) => {
+      document.addEventListener('click', e => {
         if (!suggestionsEl.contains(e.target) && e.target !== searchInput) {
           suggestionsEl.style.display = 'none';
         }
       });
 
-      // ✅ CHANGE: Toggle placeholder now targets custom input
+      // Search mode toggle
       document.querySelectorAll('input[name="searchMode"]').forEach(radio => {
         radio.addEventListener('change', e => {
           const mode = e.target.value;
+
           searchInput.placeholder = mode === 'county'
             ? 'Search by county...'
             : 'Search by ZIP code...';
 
-          // Clear suggestions when switching modes
           suggestionsEl.style.display = 'none';
           suggestionsEl.innerHTML = '';
         });
