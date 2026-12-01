@@ -562,19 +562,39 @@ Note: Vaccination percentages are estimated and may vary from figures reported b
           if (isMobile && (!dataToSearch || !dataToSearch.features || dataToSearch.features.length === 0)) {
             if (!zipSearchDataPromise) {
               zipSearchDataPromise = fetch('zipcodes.geojson', { cache: 'force-cache' })
-              .then(r => r.ok ? r.json() : null)
-              .catch(() => null);
+                .then(r => {
+                  console.log('[ZIP SEARCH] HTTP status:', r.status, r.statusText);
+
+                  if (!r.ok) {
+                    throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+                  }
+
+                  return r.json();
+               })
+              .then(data => {
+                console.log('[ZIP SEARCH] Loaded ZIP features:', data.features?.length);
+                console.log('[ZIP SEARCH] First ZIP properties:', data.features?.[0]?.properties);
+                return data;
+              })
+              .catch(err => {
+                console.error('[ZIP SEARCH] Failed to load zipcodes.geojson:', err);
+                return null;
+              });
             }
             zipSearchDataCache = zipSearchDataCache || await zipSearchDataPromise;
             dataToSearch = zipSearchDataCache || { type: 'FeatureCollection', features: [] };
           }
 
           (dataToSearch.features || []).forEach(f => {
-            const zip = String(f.properties.zcta5 || '');
-            if (zip.startsWith(q)) {
-              // Use the GeoJSON bbox center if present, otherwise fall back to turf.center.
+            const zip = String(f.properties.zcta5 || '').padStart(5, '0');
+
+            if (zip.startsWith(q) && !seenZips.has(zip)) {
+              seenZips.add(zip);
+
               let center = [-98, 38.5];
-              try { center = turf.center(f).geometry.coordinates; } catch (e) {}
+              try {
+              center = turf.center(f).geometry.coordinates;
+              } catch (e) {}
 
               results.push({
                 type: 'Feature',
