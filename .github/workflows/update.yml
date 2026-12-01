@@ -52,7 +52,7 @@ jobs:
         with:
           node-version: 22
       - run: node split_zipcodes_by_county.js
-            - name: Verify county ZIP files
+      - name: Verify county ZIP files
         run: |
           echo "ZIP county folder:"
           ls -lah zip_by_county/
