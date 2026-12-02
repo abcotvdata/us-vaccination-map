@@ -108,6 +108,8 @@ jhu <- read.csv("measles_jhu.csv", colClasses = "character") %>% clean_names()
 
 jhu$value <- as.numeric(jhu$value)
 
+jhu <- jhu %>% filter(outcome_type == "case_lab-confirmed")
+
 jhu <- jhu %>%
   separate_wider_delim(
     cols = location_name,
